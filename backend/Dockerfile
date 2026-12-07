@@ -25,7 +25,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build -ldflags "-X github.com/kuruops/kuruops/in
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags "-X github.com/kuruops/kuruops/internal/buildinfo.Build=$(cat /build_id)" -o /out/worker ./cmd/worker
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags "-X github.com/kuruops/kuruops/internal/buildinfo.Build=$(cat /build_id)" -o /out/analyzer ./cmd/analyzer
 
-FROM alpine:3.24 AS base
+FROM alpine:3.25 AS base
 # tzdata: alpine ships with no /usr/share/zoneinfo at all, so
 # time.LoadLocation fails for every IANA name except the hardcoded "UTC" --
 # needed by all three binaries wherever a tenant's configured timezone
